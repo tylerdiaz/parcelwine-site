@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcel Wine Club — Natural Wine, Direct from the Grower</title>
+  <meta name="description" content="Parcel sources small-production natural wines from independent growers across Europe and Georgia. Direct allocation to restaurants and collectors.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #722F37;
+      --wine-dark: #4A1E24;
+      --wine-light: #9B4D56;
+      --cream: #FAF7F2;
+      --warm-gray: #8C8279;
+      --text: #2C2420;
+      --text-light: #6B5E56;
+      --border: #E8E0D8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- NAV --- */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--wine-dark);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--wine); }
+    .nav-cta {
+      background: var(--wine);
+      color: white !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 6px;
+      font-size: 0.85rem !important;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--wine-dark); }
+
+    /* --- HERO --- */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 3rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.4rem;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--wine-dark);
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--wine);
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .hero-cta:hover { background: var(--wine-dark); }
+
+    .hero-visual {
+      border-radius: 16px;
+      height: 420px;
+      position: relative;
+      overflow: hidden;
+      background: url('hero.jpg') center/cover no-repeat;
+    }
+
+    /* --- HOW IT WORKS --- */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 3rem;
+    }
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--wine);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      letter-spacing: -0.02em;
+      color: var(--wine-dark);
+      margin-bottom: 1rem;
+    }
+    .section > p {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--cream);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.4rem;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--wine-dark);
+    }
+    .card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-light);
+    }
+
+    /* --- PRODUCERS --- */
+    .producers-section { border-top: 1px solid var(--border); }
+    .producer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .producer {
+      background: white;
+      border-radius: 12px;
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 1.25rem;
+    }
+    .producer-flag {
+      font-size: 2rem;
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+      border-radius: 10px;
+    }
+    .producer-name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--wine-dark);
+      margin-bottom: 0.25rem;
+    }
+    .producer-region {
+      font-size: 0.8rem;
+      color: var(--wine-light);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+    .producer-desc {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    /* --- FOR RESTAURANTS --- */
+    .restaurants-section { border-top: 1px solid var(--border); }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .feature-list { list-style: none; }
+    .feature-list li {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 1rem;
+      align-items: start;
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .feature-check {
+      width: 24px;
+      height: 24px;
+      background: var(--cream);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--wine);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .feature-list strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--wine-dark);
+      margin-bottom: 0.2rem;
+    }
+    .feature-list span {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    /* --- CONTACT --- */
+    .contact-section {
+      border-top: 1px solid var(--border);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    .contact-info p {
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .contact-detail {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .contact-detail .icon {
+      width: 36px;
+      height: 36px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: white;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--wine-light);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .submit-btn {
+      background: var(--wine);
+      color: white;
+      padding: 0.85rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      align-self: flex-start;
+    }
+    .submit-btn:hover { background: var(--wine-dark); }
+
+    /* --- FOOTER --- */
+    footer {
+      border-top: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+    }
+    footer a { color: var(--warm-gray); text-decoration: none; }
+    footer a:hover { color: var(--wine); }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero-visual { height: 280px; }
+      .section { padding: 3rem 1.5rem; }
+      .section h2 { font-size: 1.8rem; }
+      .grid-3, .producer-grid, .two-col, .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="logo">Parcel Wine Club</a>
+    <div class="nav-links">
+      <a href="#producers">Producers</a>
+      <a href="#restaurants">For Restaurants</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Get the Spring List</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Natural wine, direct from the people who grow it.</h1>
+      <p>Parcel sources small-production wines from independent growers across France, Italy, Georgia, and Slovenia. We import by the container and allocate by the case — to restaurants, bars, and collectors who care about what's in the bottle.</p>
+      <a href="#contact" class="hero-cta">Request Spring Allocation</a>
+    </div>
+    <div class="hero-visual"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">How It Works</div>
+    <h2>From vineyard to your glass list</h2>
+    <p>We handle import logistics, TTB compliance, and cold-chain delivery so producers can focus on farming and you can focus on pouring.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">&#127815;</div>
+        <h3>We source in the field</h3>
+        <p>We visit producers, taste through vintages, and build long-term relationships. Every wine on our list we've tasted at the domaine.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#128674;</div>
+        <h3>We handle the middle</h3>
+        <p>Import licensing, TTB label approvals, customs brokerage, FDA compliance, temperature-controlled warehousing. All of it.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#127863;</div>
+        <h3>You pour or collect</h3>
+        <p>Quarterly allocations for restaurants. Limited DTC drops for collectors. No minimums, no contracts, no commitment beyond the wine being excellent.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section producers-section" id="producers">
+    <div class="section-label">Current Producers</div>
+    <h2>The growers</h2>
+    <p>Small-production winemakers who farm responsibly and ferment with native yeast. No additives, no shortcuts, no bullshit.</p>
+    <div class="producer-grid">
+      <div class="producer">
+        <div class="producer-flag">&#127467;&#127479;</div>
+        <div>
+          <div class="producer-name">Domaine de la Borde</div>
+          <div class="producer-region">Jura, France</div>
+          <div class="producer-desc">Julien Mareschal farms 7 hectares of Savagnin, Trousseau, and Poulsard in Pupillin. Sulfur-free, extended skin contact, sous voile aging. The Trousseau is electric.</div>
+        </div>
+      </div>
+      <div class="producer">
+        <div class="producer-flag">&#127468;&#127466;</div>
+        <div>
+          <div class="producer-name">Lapati Wines</div>
+          <div class="producer-region">Kakheti, Georgia</div>
+          <div class="producer-desc">Beka Gotsadze makes Rkatsiteli and Saperavi in buried qvevri — the 8,000-year-old Georgian method. Amber wines with texture and depth you can't get any other way.</div>
+        </div>
+      </div>
+      <div class="producer">
+        <div class="producer-flag">&#127470;&#127481;</div>
+        <div>
+          <div class="producer-name">Ferretti & Ferretti</div>
+          <div class="producer-region">Emilia-Romagna, Italy</div>
+          <div class="producer-desc">Fourth-generation family making ancestral-method Lambrusco and skin-contact Malvasia. The Lambrusco Rifermentato is bone-dry, tannic, and nothing like what you think Lambrusco is.</div>
+        </div>
+      </div>
+      <div class="producer">
+        <div class="producer-flag">&#127480;&#127470;</div>
+        <div>
+          <div class="producer-name">Klinec</div>
+          <div class="producer-region">Gori&scaron;ka Brda, Slovenia</div>
+          <div class="producer-desc">Aleks Klinec makes orange wines with 10+ days of skin maceration on Rebula, Jakot, and Pinela. Biodynamic farming on steep hillside terraces overlooking the Italian border.</div>
+        </div>
+      </div>
+      <div class="producer">
+        <div class="producer-flag">&#127467;&#127479;</div>
+        <div>
+          <div class="producer-name">Yann Durieux</div>
+          <div class="producer-region">Burgundy, France</div>
+          <div class="producer-desc">Ex-DRC cellar hand making wild, cerebral Pinot Noir and Aligoté in the Hautes-Côtes. Whole-cluster, zero sulfur, amphora and demi-muids. Genuinely avant-garde Burgundy.</div>
+        </div>
+      </div>
+      <div class="producer">
+        <div class="producer-flag">&#127467;&#127479;</div>
+        <div>
+          <div class="producer-name">Marcel Lapierre (estate)</div>
+          <div class="producer-region">Beaujolais, France</div>
+          <div class="producer-desc">The original natural wine domaine. Mathieu Lapierre continues his father's legacy — carbonic Gamay from Morgon that practically defines the movement. We get a small annual allocation of the cru bottlings.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section restaurants-section" id="restaurants">
+    <div class="section-label">For Restaurants & Bars</div>
+    <h2>Built for buyers who care</h2>
+    <div class="two-col">
+      <div>
+        <p style="font-size: 1.05rem; color: var(--text-light); line-height: 1.7; margin-bottom: 2rem;">We work with ~40 restaurant and bar accounts across New York, Austin, LA, and Portland. No big-box distribution, no shelf placement fees, no corporate nonsense. Just interesting wine from interesting people, delivered cold.</p>
+        <ul class="feature-list">
+          <li>
+            <div class="feature-check">&check;</div>
+            <div>
+              <strong>Quarterly allocation drops</strong>
+              <span>New arrivals released every 3 months. First pick goes to existing accounts by volume, then we open to new buyers.</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-check">&check;</div>
+            <div>
+              <strong>No minimums</strong>
+              <span>Order a single case if that's what makes sense. We'd rather be on 40 interesting lists than 4 boring ones.</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-check">&check;</div>
+            <div>
+              <strong>Staff tastings included</strong>
+              <span>We'll come pour for your team when new wines arrive. Your servers selling the wine matters more than your buyer ordering it.</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-check">&check;</div>
+            <div>
+              <strong>Cold-chain delivery</strong>
+              <span>Temperature-controlled from port to your door. Natural wine without sulfur is fragile — we treat it that way.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="card" style="background: var(--wine-dark); border-color: var(--wine-dark);">
+          <div class="section-label" style="color: var(--wine-light);">Current Markets</div>
+          <h3 style="color: white; font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 1.5rem;">Where we deliver</h3>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <span style="color: rgba(255,255,255,0.9); font-weight: 500;">New York City</span>
+              <span style="color: var(--wine-light); font-size: 0.85rem;">18 accounts</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <span style="color: rgba(255,255,255,0.9); font-weight: 500;">Austin</span>
+              <span style="color: var(--wine-light); font-size: 0.85rem;">9 accounts</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <span style="color: rgba(255,255,255,0.9); font-weight: 500;">Los Angeles</span>
+              <span style="color: var(--wine-light); font-size: 0.85rem;">8 accounts</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <span style="color: rgba(255,255,255,0.9); font-weight: 500;">Portland</span>
+              <span style="color: var(--wine-light); font-size: 0.85rem;">5 accounts</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <span style="color: rgba(255,255,255,0.9); font-weight: 500;">Shanghai</span>
+              <span style="color: var(--wine-light); font-size: 0.85rem;">3 accounts</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: rgba(255,255,255,0.9); font-weight: 500;">Singapore</span>
+              <span style="color: var(--wine-light); font-size: 0.85rem;">2 accounts</span>
+            </div>
+          </div>
+          <p style="color: var(--wine-light); font-size: 0.85rem; margin-top: 1.5rem; line-height: 1.5;">Expanding to Chicago, San Francisco, and Tokyo in Q3 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="section-label">Get In Touch</div>
+    <h2>Request the spring list</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>Whether you're a restaurant looking for new producers, a collector who wants access to our DTC drops, or a winemaker looking for US distribution — we'd love to hear from you.</p>
+        <div class="contact-detail">
+          <div class="icon">&#9993;</div>
+          <span>hello@parcelwine.club</span>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">&#9742;</div>
+          <span>(512) 555-0174</span>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">&#9878;</div>
+          <span>Austin, TX &mdash; delivering to NY, LA, PDX, ATX</span>
+        </div>
+      </div>
+      <form id="contact-form">
+        <div class="form-row">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+        </div>
+        <div>
+          <label for="type">I am a...</label>
+          <select id="type" name="type">
+            <option value="restaurant">Restaurant / Bar buyer</option>
+            <option value="collector">Collector / DTC interest</option>
+            <option value="producer">Winemaker looking for US import</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about your program, what you're looking for, or just say hi."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message</button>
+        <p id="form-status" style="font-size: 0.9rem; margin-top: 0.5rem;"></p>
+      </form>
+      <script>
+        document.getElementById('contact-form').addEventListener('submit', async function(e) {
+          e.preventDefault();
+          var btn = this.querySelector('.submit-btn');
+          var status = document.getElementById('form-status');
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+          status.textContent = '';
+          try {
+            await fetch('https://script.google.com/macros/s/AKfycbxbnA9QmIR-23VElLV8x6BF4rMqgTcp4_YLN0mokiOIvD0oRSaJZ9SADIRWhhZWHQ_0/exec', {
+              method: 'POST',
+              body: JSON.stringify({
+                name: this.name.value,
+                email: this.email.value,
+                type: this.type.value,
+                message: this.message.value
+              })
+            });
+            status.style.color = 'var(--wine)';
+            status.textContent = 'Sent — we\'ll be in touch soon.';
+            this.reset();
+          } catch (err) {
+            status.style.color = '#c00';
+            status.textContent = 'Something went wrong. Email us directly at hello@parcelwine.club';
+          }
+          btn.disabled = false;
+          btn.textContent = 'Send Message';
+        });
+      </script>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 Parcel Wine Club. Austin, TX. TTB Importer Permit #TX-I-28471.</span>
+    <span><a href="mailto:hello@parcelwine.club">hello@parcelwine.club</a></span>
+  </footer>
+
+</body>
+</html>
